@@ -1,0 +1,99 @@
+# Model unit prices in USD per 1,000,000 tokens.
+# Student zero-cost setup note:
+# - Google AI Studio free tier bills $0 actually; list prices below are marked
+#   simulated=true so Pareto cost comparisons reflect realistic production economics.
+# - Ollama local models run locally at $0.00/token (simulated=false). You can
+#   optionally swap in hosted small-model list rates when running comparative benchmarks.
+# Check current provider pricing pages before publishing benchmark tables.
+
+version: "2026-12-v1"
+
+models:
+  # Google AI Studio / Gemini models (simulated paid-tier reference rates, USD / 1M tokens)
+  # Verify current official list pricing before publishing final benchmark tables.
+  gemini-3.8-flash:
+    input_per_1m: 0.30
+    output_per_1m: 2.50
+    simulated: true
+  gemini-3.5-flash:
+    input_per_1m: 0.30
+    output_per_1m: 2.50
+    simulated: true
+  gemini-3.5-flash-lite:
+    input_per_1m: 0.10
+    output_per_1m: 0.40
+    simulated: true
+  gemini-flash-lite-latest:
+    input_per_1m: 0.10
+    output_per_1m: 0.40
+    simulated: true
+  gemini-flash-latest:
+    input_per_1m: 0.30
+    output_per_1m: 2.50
+    simulated: true
+  gemini-2.5-pro:
+    input_per_1m: 1.25
+    output_per_1m: 10.00
+    simulated: true
+  gemini-2.5-flash:
+    input_per_1m: 0.30
+    output_per_1m: 2.50
+    simulated: true
+  gemini-2.5-flash-lite:
+    input_per_1m: 0.10
+    output_per_1m: 0.40
+    simulated: true
+  gemini-2.0-flash:
+    input_per_1m: 0.10
+    output_per_1m: 0.40
+    simulated: true
+  gemini-embedding-001:
+    input_per_1m: 0.15
+    output_per_1m: 0.00
+    simulated: true
+
+  # Local Ollama models ($0 actual local inference)
+  ollama/qwen2.5:1.5b:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+  ollama/qwen2.5:3b:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+  ollama/llama3.2:3b:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+  ollama/nomic-embed-text:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+
+  # Optional future paid providers (reference)
+  gpt-4o:
+    input_per_1m: 2.50
+    output_per_1m: 10.00
+    simulated: false
+  gpt-4o-mini:
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+    simulated: false
+
+defaults:
+  ollama:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+  gemini:
+    input_per_1m: 0.30
+    output_per_1m: 2.50
+    simulated: true
+  openai:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
+  unknown:
+    input_per_1m: 0.00
+    output_per_1m: 0.00
+    simulated: false
